@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>浮島公園</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="scene.js"></script>
+    <script src="https://cfchen58.synology.me:3443/mp.js"></script>
+  </head>
+
+  <body>
+    <aside id="player-panel" aria-label="玩家角色設定">
+      <h1>玩家角色</h1>
+      <label for="player-nickname">暱稱</label>
+      <input id="player-nickname" type="text" maxlength="16" value="小島旅人" autocomplete="off">
+      <label for="player-shirt-color">上衣顏色</label>
+      <input id="player-shirt-color" type="color" value="#ef9d70">
+      <label for="player-hair-color">頭髮顏色</label>
+      <input id="player-hair-color" type="color" value="#49352c">
+      <label class="player-option" for="player-hat">
+        <input id="player-hat" type="checkbox">
+        戴帽子
+      </label>
+      <label class="player-option" for="player-backpack">
+        <input id="player-backpack" type="checkbox">
+        背背包
+      </label>
+      <label class="player-option" for="player-pet">
+        <input id="player-pet" type="checkbox">
+        帶著寵物
+      </label>
+      <button id="apply-player-settings" type="button">套用角色設定</button>
+      <p>點白色標籤前往並回答數學題；也可點平台移動，拖曳旋轉視角。</p>
+      <section id="multiplayer-panel" aria-label="多人連線與聊天">
+        <h2>多人連線</h2>
+        <p id="multiplayer-status" role="status">連線準備中…</p>
+        <h2>全班排行</h2>
+        <ol id="multiplayer-rank" aria-live="polite"></ol>
+        <h2>聊天</h2>
+        <ol id="multiplayer-chat" aria-live="polite"></ol>
+        <form id="multiplayer-chat-form">
+          <label class="visually-hidden" for="multiplayer-chat-input">聊天訊息</label>
+          <input id="multiplayer-chat-input" type="text" maxlength="120" placeholder="輸入訊息…" autocomplete="off">
+          <button type="submit">傳送</button>
+        </form>
+      </section>
+    </aside>
+    <div id="player-name-tag" aria-live="polite">小島旅人</div>
+    <script src="sketch.js"></script>
+  </body>
+</html>
